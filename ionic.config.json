@@ -1,0 +1,7 @@
+{
+  "name": "georeporte",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
