@@ -1,0 +1,322 @@
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--ion-color-medium);
+}
+
+.big-icon {
+  font-size: 64px;
+}
+
+// ===================== PORTADA =====================
+.cover {
+  position: relative;
+  background: var(--ion-color-primary);
+  height: 260px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // Degradado oscuro abajo para que el texto blanco siempre se lea (contraste).
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(10, 30, 38, 0.82) 100%);
+  }
+}
+
+.cover-icon {
+  font-size: 96px;
+  color: rgba(255, 255, 255, 0.35);
+  margin-bottom: 60px;
+}
+
+.cover-text {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+  z-index: 1;
+  color: #fff;
+
+  .category {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(6px);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  h1 {
+    margin: 8px 0 2px;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.85;
+  }
+}
+
+// ===================== TARJETAS =====================
+.body {
+  padding: 0 16px 24px;
+  margin-top: -16px; // las tarjetas "suben" un poco sobre la portada
+  position: relative;
+  z-index: 2;
+}
+
+.card {
+  background: var(--gr-surface);
+  border-radius: var(--gr-radius);
+  box-shadow: var(--gr-shadow);
+  padding: 18px;
+  margin-bottom: 14px;
+
+  h2 {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--ion-color-medium);
+  }
+}
+
+// ===================== LÍNEA DE TIEMPO =====================
+.stepper {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 18px;
+
+  &.busy {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 76px;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+
+  .dot {
+    width: 44px; // área táctil de 44 px
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ion-color-light);
+    color: #9aaab4;
+    transition: all 0.3s ease;
+
+    ion-icon {
+      font-size: 20px;
+    }
+  }
+
+  .label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ion-color-medium);
+  }
+
+  // Pasos completados: se pintan con el color de su estado.
+  &.done.warning .dot { background: var(--ion-color-warning); color: #fff; }
+  &.done.tertiary .dot { background: var(--ion-color-tertiary); color: #fff; }
+  &.done.success .dot { background: var(--ion-color-success); color: #fff; }
+
+  // Paso actual: más grande y con un halo que "late".
+  &.current {
+    .dot {
+      transform: scale(1.12);
+      animation: pulse 1.8s ease-out infinite;
+    }
+
+    .label {
+      color: var(--ion-text-color);
+      font-weight: 800;
+    }
+  }
+}
+
+.line {
+  flex: 1;
+  height: 4px;
+  margin-top: 20px;
+  border-radius: 2px;
+  background: var(--ion-color-light);
+  transition: background 0.3s ease;
+
+  &.done {
+    background: var(--ion-color-primary);
+  }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(19, 78, 94, 0.35); }
+  70% { box-shadow: 0 0 0 12px rgba(19, 78, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(19, 78, 94, 0); }
+}
+
+.advance-btn {
+  min-height: 52px;
+  font-size: 16px;
+  --border-radius: 14px;
+}
+
+.hint {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ion-color-medium);
+}
+
+// Celebración al resolver.
+.celebrate {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #daf3ef;
+  color: #08695e;
+  animation: pop 0.4s ease-out;
+
+  .badge {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ion-color-success);
+    color: #fff;
+    font-size: 24px;
+  }
+
+  strong {
+    font-size: 16px;
+  }
+
+  p {
+    margin: 2px 0 0;
+    font-size: 13px;
+  }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+// ===================== DESCRIPCIÓN Y DATOS =====================
+.description {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  strong {
+    display: block;
+    font-size: 15px;
+  }
+
+  small {
+    color: var(--ion-color-medium);
+    font-size: 12px;
+  }
+}
+
+.meta-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--ion-color-primary-rgb), 0.1);
+  color: var(--ion-color-primary);
+  font-size: 20px;
+
+  &.hot {
+    background: #fde4e1;
+    color: #a3321f;
+  }
+}
+
+.delete-btn {
+  margin-top: 8px;
+  min-height: 48px;
+}
+
+// Coordenadas en monoespaciada (detalle "cartográfico").
+.meta-row small {
+  font-family: var(--gr-font-mono);
+}
+
+// Modo vecino: la línea de tiempo solo se mira, no se toca.
+.stepper.readonly .step {
+  cursor: default;
+}
+
+.readonly-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--gr-radius-sm);
+  background: var(--ion-color-light);
+  color: #3a4a56;
+  font-size: 13px;
+  line-height: 1.4;
+
+  ion-icon {
+    flex-shrink: 0;
+    font-size: 18px;
+    color: var(--ion-color-primary);
+  }
+}

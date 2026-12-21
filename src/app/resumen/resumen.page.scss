@@ -1,0 +1,154 @@
+.center {
+  display: flex;
+  justify-content: center;
+  padding: 48px;
+}
+
+.cache-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ion-color-warning);
+  margin: 0 0 12px;
+}
+
+// Tarjetas de totales: número grande (jerarquía) y etiqueta pequeña.
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 8px;
+  margin: 4px;
+  border-radius: 14px;
+  background: var(--gr-surface);
+  box-shadow: var(--gr-shadow);
+  text-align: center;
+
+  ion-icon {
+    font-size: 26px;
+  }
+
+  strong {
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  span {
+    font-size: 12px;
+    color: var(--ion-color-medium);
+  }
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 24px 4px 8px;
+}
+
+// Tarjetas de estado: cada una con el color de su badge.
+.status-card {
+  width: calc(100% - 8px);
+  min-height: 72px; // área táctil generosa
+  margin: 4px;
+  border: none;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  font-family: inherit;
+
+  strong {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  span {
+    font-size: 13px;
+  }
+
+  &.warning {
+    background: var(--ion-color-warning);
+    color: var(--ion-color-warning-contrast);
+  }
+
+  &.tertiary {
+    background: var(--ion-color-tertiary);
+    color: var(--ion-color-tertiary-contrast);
+  }
+
+  &.success {
+    background: var(--ion-color-success);
+    color: var(--ion-color-success-contrast);
+  }
+}
+
+.category-card {
+  margin: 24px 4px 0;
+  border-radius: var(--gr-radius);
+  box-shadow: var(--gr-shadow);
+}
+
+.intro {
+  margin: 4px 4px 16px;
+
+  h1 {
+    margin: 0 0 4px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+  }
+
+  p {
+    margin: 0;
+    color: var(--ion-color-medium);
+  }
+}
+
+.cat-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cat-icon {
+  background: var(--ion-color-light);
+  color: var(--ion-color-primary);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.category-row {
+  margin-bottom: 14px;
+}
+
+.category-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: var(--ion-text-color);
+}
+
+ion-progress-bar {
+  height: 8px;
+  border-radius: 4px;
+}
+
+ion-progress-bar {
+  --background: var(--ion-color-light);
+  --progress-background: var(--ion-color-primary);
+}
+
+.status-card.warning {
+  color: var(--ion-color-warning-contrast);
+}

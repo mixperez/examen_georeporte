@@ -1,0 +1,376 @@
+// ===================== BARRA SUPERIOR =====================
+.net-chip {
+  margin-right: 12px;
+  height: 28px;
+  font-size: 12px;
+  font-weight: 600;
+  --background: rgba(255, 255, 255, 0.14);
+  --color: #d7f5f0;
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: #5fd3c4;
+  }
+
+  &.offline {
+    --background: #fde4e1;
+    --color: #a3321f;
+
+    .dot {
+      background: var(--ion-color-danger);
+    }
+  }
+}
+
+// ===================== ENCABEZADO CON MAPA =====================
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--ion-color-primary);
+  color: #fff;
+  padding: 8px 20px 52px;
+}
+
+.hero-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-text {
+  position: relative; // sobre la ilustración
+
+  .hello {
+    margin: 0 0 6px;
+    font-size: 14px;
+    color: #bfdce3;
+  }
+
+  h1 {
+    margin: 0;
+    max-width: 290px;
+    font-size: 28px;
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+}
+
+.status-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 8px 12px;
+  border-radius: var(--gr-radius-sm);
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 13px;
+  font-weight: 600;
+
+  ion-icon {
+    color: #5fd3c4;
+    font-size: 16px;
+  }
+}
+
+// Buscador "flotando" sobre el borde del encabezado.
+.search-wrap {
+  position: relative;
+  z-index: 2;
+  margin: -26px 16px 0;
+}
+
+.search {
+  --background: var(--gr-surface);
+  --border-radius: var(--gr-radius-sm);
+  --box-shadow: 0 8px 24px rgba(19, 78, 94, 0.14);
+  padding: 0;
+  height: 52px;
+}
+
+// ===================== FILTROS 2×2 =====================
+.section-title {
+  margin: 20px 20px 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 16px;
+}
+
+.filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 50px; // área táctil cómoda
+  padding: 0 14px;
+  border: 1.5px solid var(--gr-border);
+  border-radius: var(--gr-radius-sm);
+  background: var(--gr-surface);
+  color: var(--ion-text-color);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+
+  &:active {
+    transform: scale(0.98); // microinteracción al tocar
+  }
+
+  b {
+    font-family: var(--gr-font-display);
+    font-size: 18px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  &.pendiente .dot { background: #d9930f; }
+  &.revision .dot { background: #2b6cb0; }
+  &.resuelto .dot { background: #0e9384; }
+
+  // Filtro activo: petróleo sólido.
+  &.active {
+    border-color: transparent;
+    background: var(--ion-color-primary);
+    color: #fff;
+
+    b {
+      color: #5fd3c4;
+    }
+
+    .dot {
+      box-shadow: 0 0 0 2px #fff;
+    }
+  }
+}
+
+.filter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+// ===================== AVISOS =====================
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 16px 0;
+  padding: 10px 14px;
+  border-radius: var(--gr-radius-sm);
+  background: #fdf0d5;
+  color: var(--gr-amber-dark);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.subtle-title {
+  margin: 18px 20px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--ion-color-medium);
+}
+
+// ===================== TARJETAS =====================
+.report-list {
+  background: transparent;
+  // El margen lateral va en la lista (no en cada tarjeta): así las tarjetas
+  // nunca se salen de la pantalla. Abajo, espacio para que el + no tape la última.
+  padding: 6px 16px 100px;
+}
+
+ion-item-sliding {
+  display: block;
+  margin-bottom: 12px;
+  border-radius: var(--gr-radius);
+  overflow: hidden;
+}
+
+.report-item {
+  --background: transparent;
+  --padding-start: 0;
+  --padding-end: 0;
+  --inner-padding-start: 0;
+  --inner-padding-end: 0;
+  --min-height: 0;
+}
+
+// El contenido del ion-item ocupa todo el ancho disponible.
+.report-item::part(native) {
+  padding: 0;
+}
+
+.card {
+  width: 100%;
+  border-radius: var(--gr-radius);
+  background: var(--gr-surface);
+  box-shadow: var(--gr-shadow);
+
+  &.pending {
+    width: auto;
+    margin: 8px 16px 12px;
+    opacity: 0.85;
+  }
+}
+
+.card-main {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.thumb {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  ion-icon {
+    font-size: 30px;
+  }
+
+  ion-skeleton-text {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+
+  h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.meta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ion-color-medium);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 8px;
+  border-top: 1px solid #edf1f4;
+}
+
+.change {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: #0b7a6e; // turquesa oscuro: pasa contraste AA sobre blanco
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+
+  ion-icon {
+    transition: transform 0.2s ease;
+  }
+
+  &:active ion-icon {
+    transform: translateX(3px);
+  }
+}
+
+ion-item-option {
+  min-width: 110px;
+  font-weight: 700;
+  text-transform: none;
+}
+
+// ===================== ESTADOS VACÍOS =====================
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 32px;
+  color: var(--ion-color-medium);
+
+  h2 {
+    margin: 16px 0 6px;
+    color: var(--ion-text-color);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0 0 18px;
+    line-height: 1.5;
+  }
+}
+
+.empty-map {
+  width: 160px;
+  height: 110px;
+}
+
+.empty-illustration {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--ion-color-primary-rgb), 0.08);
+  color: var(--ion-color-primary);
+
+  ion-icon {
+    font-size: 40px;
+  }
+
+  &.error {
+    background: rgba(var(--ion-color-danger-rgb), 0.1);
+    color: var(--ion-color-danger);
+  }
+}

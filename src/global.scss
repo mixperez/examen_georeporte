@@ -34,4 +34,153 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+/* Modo oscuro desactivado a propósito: la app se usa en la calle, a pleno sol,
+   donde un tema claro con alto contraste se lee mejor. */
+/* @import '@ionic/angular/css/palettes/dark.system.css'; */
+
+/* Tipografías instaladas en la app (@fontsource): funcionan sin internet */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/700.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+/* Estilos del mapa (Leaflet) */
+@import 'leaflet/dist/leaflet.css';
+
+/* =====================================================================
+   ESTILOS GLOBALES DE GEOREPORTE (se aplican en todas las pantallas)
+   ===================================================================== */
+
+/* Títulos con carácter: Space Grotesk (geométrica, "cartográfica") */
+h1, h2, h3, .display {
+  font-family: var(--gr-font-display);
+  letter-spacing: -0.3px;
+}
+
+/* Coordenadas y datos técnicos en monoespaciada */
+.mono {
+  font-family: var(--gr-font-mono);
+}
+
+/* Barra superior: petróleo sólido (sin degradados) */
+ion-toolbar.brand-toolbar {
+  --background: var(--ion-color-primary);
+  --color: #ffffff;
+  --border-width: 0;
+}
+
+/* Logo de la app */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--gr-font-display);
+  font-weight: 700;
+  font-size: 19px;
+}
+
+/* Botones y segments sin MAYÚSCULAS: más cercanos */
+ion-button,
+ion-segment-button {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+ion-button {
+  --border-radius: var(--gr-radius-sm);
+}
+
+/* Barra de pestañas */
+ion-tab-bar {
+  --background: var(--gr-surface);
+  --border: 1px solid var(--gr-border);
+  height: 64px;
+}
+
+ion-tab-button {
+  --color: #6b7a86;
+  --color-selected: var(--ion-color-primary);
+  font-weight: 600;
+}
+
+/* Botón flotante: el único lugar (junto a los pines) donde aparece el ámbar */
+ion-fab-button {
+  --background: var(--gr-amber);
+  --background-activated: #e0a443;
+  --color: var(--ion-text-color);
+  --border-radius: 18px;
+  --box-shadow: 0 10px 22px rgba(242, 180, 81, 0.45);
+}
+
+ion-toast {
+  --border-radius: var(--gr-radius-sm);
+  font-weight: 500;
+}
+
+ion-alert .alert-wrapper,
+ion-action-sheet .action-sheet-group {
+  border-radius: var(--gr-radius) var(--gr-radius) 0 0 !important;
+}
+
+ion-alert .alert-wrapper {
+  border-radius: var(--gr-radius) !important;
+}
+
+/* Estado actual dentro de la hoja "Cambiar estado" */
+ion-action-sheet .current-status {
+  font-weight: 700;
+  color: var(--ion-color-primary) !important;
+}
+
+/* Pastillas reutilizables (estado / prioridad): fondo suave + texto oscuro = buen contraste */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+
+  ion-icon {
+    font-size: 14px;
+  }
+
+  &.pendiente { background: #fdf0d5; color: var(--gr-amber-dark); }
+  &.revision { background: #e1ecf8; color: #1f4f82; }
+  &.resuelto { background: #daf3ef; color: #08695e; }
+  &.alta { background: #fde4e1; color: #a3321f; }
+  &.offline { background: #fde4e1; color: #a3321f; }
+  &.neutral { background: var(--ion-color-light); color: #3a4a56; }
+}
+
+/* Miniatura de categoría, teñida según el estado del reporte */
+.cat-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--ion-color-light);
+  color: var(--ion-color-primary);
+
+  &.pendiente { background: #fdf0d5; color: #9a6400; }
+  &.revision { background: #e1ecf8; color: #2b6cb0; }
+  &.resuelto { background: #daf3ef; color: #0b7a6e; }
+}
+
+/* Mapa base en tonos suaves: el color queda para los pines (estado de cada reporte) */
+.gr-map .leaflet-tile-pane {
+  filter: grayscale(0.75) brightness(1.06) contrast(0.92);
+}
+
+/* Pines del mapa (Leaflet divIcon) */
+.gr-pin {
+  background: none;
+  border: none;
+}

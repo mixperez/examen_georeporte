@@ -1,3 +1,86 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  <!-- Menú lateral deslizable (se abre con el botón ☰ o deslizando desde el borde) -->
+  <ion-menu contentId="main-content" type="overlay">
+    <ion-header>
+      <ion-toolbar class="brand-toolbar">
+        <ion-title>
+          <span class="brand">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5fd3c4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            GeoReporte
+          </span>
+        </ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content>
+      <!-- Rol (simulado para la demo) -->
+      <ion-list lines="none">
+        <ion-list-header><ion-label>Usar la app como</ion-label></ion-list-header>
+        <div class="roles" role="radiogroup" aria-label="Rol">
+          <button role="radio" class="role" [class.active]="roles.role() === 'vecino'"
+            [attr.aria-checked]="roles.role() === 'vecino'" (click)="setRole('vecino')">
+            <ion-icon name="people-outline"></ion-icon>
+            <strong>Vecino</strong>
+            <span>Reporta y sigue</span>
+          </button>
+          <button role="radio" class="role" [class.active]="roles.role() === 'inspector'"
+            [attr.aria-checked]="roles.role() === 'inspector'" (click)="setRole('inspector')">
+            <ion-icon name="shield-checkmark-outline"></ion-icon>
+            <strong>Inspector</strong>
+            <span>Gestiona estados</span>
+          </button>
+        </div>
+      </ion-list>
+
+      <!-- Estado de red y caché -->
+      <ion-list lines="none">
+        <ion-list-header><ion-label>Conexión y datos</ion-label></ion-list-header>
+
+        <ion-item>
+          <ion-icon slot="start"
+            [name]="network.online() ? 'wifi-outline' : 'cloud-offline-outline'"
+            [color]="network.online() ? 'success' : 'danger'">
+          </ion-icon>
+          <ion-label>{{ network.online() ? 'Conectado a internet' : 'Sin conexión' }}</ion-label>
+        </ion-item>
+
+        <ion-item>
+          <ion-icon slot="start" name="cloud-upload-outline"></ion-icon>
+          <ion-label>Pendientes de envío</ion-label>
+          <ion-note slot="end">{{ sync.pending().length }}</ion-note>
+        </ion-item>
+
+        <ion-item>
+          <ion-icon slot="start" name="save-outline"></ion-icon>
+          <ion-label>
+            Caché actualizada
+            <p>{{ storage.cachedAt() ? (storage.cachedAt() | date: 'dd/MM HH:mm') : 'Aún no' }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+
+      <!-- Sincronización manual -->
+      <div class="ion-padding">
+        <ion-button expand="block" (click)="syncNow()" [disabled]="!network.online() || sync.syncing()">
+          @if (sync.syncing()) {
+            <ion-spinner name="crescent"></ion-spinner>
+          } @else {
+            <ion-icon slot="start" name="sync-outline"></ion-icon>
+            <span>Sincronizar ahora</span>
+          }
+        </ion-button>
+        @if (!network.online()) {
+          <p class="hint">Necesitas internet para sincronizar.</p>
+        }
+      </div>
+
+      <p class="version">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        GeoReporte v1.0 · IPSS
+      </p>
+    </ion-content>
+  </ion-menu>
+
+  <!-- Contenido principal: aquí se muestran las pestañas y el detalle -->
+  <ion-router-outlet id="main-content"></ion-router-outlet>
 </ion-app>

@@ -1,0 +1,265 @@
+// Barra de progreso fina bajo la barra superior.
+.form-progress {
+  height: 4px;
+  --background: rgba(19, 78, 94, 0.25);
+  --progress-background: var(--gr-amber);
+}
+
+.intro {
+  padding: 20px 20px 4px;
+
+  h1 {
+    margin: 0 0 4px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+  }
+
+  p {
+    margin: 0;
+    color: var(--ion-color-medium);
+    font-size: 14px;
+  }
+}
+
+.form {
+  padding: 12px 16px 32px;
+}
+
+// Tarjetas por paso: agrupan lo relacionado (balance y ritmo).
+.card {
+  background: var(--gr-surface);
+  border-radius: var(--gr-radius);
+  box-shadow: var(--gr-shadow);
+  padding: 18px;
+  margin-bottom: 14px;
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+}
+
+// Número del paso dentro de un círculo.
+.num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ion-color-primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+// ===================== CATEGORÍAS =====================
+.categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.cat {
+  --cat-color: #134e5e; // un solo color: las categorías se distinguen por su ícono
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 88px;
+  padding: 12px 6px;
+  border: 2px solid var(--gr-border);
+  border-radius: 16px;
+  background: #fff;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  .cat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--cat-color) 14%, white);
+    color: var(--cat-color);
+    font-size: 22px;
+  }
+
+  .cat-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ion-text-color);
+  }
+
+  // Seleccionada: borde y fondo con su color, y un pequeño "salto".
+  &.selected {
+    border-color: var(--cat-color);
+    background: color-mix(in srgb, var(--cat-color) 8%, white);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px color-mix(in srgb, var(--cat-color) 25%, transparent);
+
+    .cat-icon {
+      background: var(--cat-color);
+      color: #fff;
+    }
+  }
+}
+
+.field-error {
+  display: block;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+// ===================== CAMPOS =====================
+.field {
+  padding-top: 8px;
+  margin-bottom: 14px;
+}
+
+.label {
+  margin: 4px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+// ===================== PRIORIDAD =====================
+.priorities {
+  display: flex;
+  gap: 8px;
+}
+
+.prio {
+  flex: 1;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 2px solid var(--gr-border);
+  border-radius: 12px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ion-color-medium);
+  transition: all 0.2s ease;
+
+  &.baja.selected { border-color: #0e9384; background: #daf3ef; color: #08695e; }
+  &.media.selected { border-color: #d9930f; background: #fdf0d5; color: #7a4e00; }
+  &.alta.selected { border-color: #c8463b; background: #fde4e1; color: #a3321f; }
+}
+
+// ===================== FOTO =====================
+.photo-drop {
+  width: 100%;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 2px dashed #b9cdd4;
+  border-radius: 16px;
+  background: rgba(var(--ion-color-primary-rgb), 0.04);
+  color: var(--ion-color-primary);
+  font-family: inherit;
+  cursor: pointer;
+
+  ion-icon {
+    font-size: 34px;
+  }
+
+  strong {
+    font-size: 15px;
+  }
+
+  span {
+    font-size: 12px;
+    color: var(--ion-color-medium);
+  }
+}
+
+.preview-wrap {
+  position: relative;
+}
+
+.preview {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+}
+
+.preview-actions {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  gap: 6px;
+}
+
+// ===================== UBICACIÓN =====================
+.location {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--ion-color-light);
+
+  &.ok .loc-icon {
+    background: var(--ion-color-success);
+    color: #fff;
+  }
+
+  &.error .loc-icon {
+    background: var(--ion-color-danger);
+    color: #fff;
+  }
+}
+
+.loc-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: var(--ion-color-primary);
+  font-size: 20px;
+}
+
+.loc-text {
+  flex: 1;
+  min-width: 0;
+
+  strong {
+    display: block;
+    font-size: 14px;
+  }
+
+  small {
+    color: var(--ion-color-medium);
+    font-size: 12px;
+  }
+}
+
+// ===================== ENVIAR =====================
+.save-btn {
+  margin-top: 8px;
+  min-height: 54px;
+  font-size: 17px;
+  --border-radius: 16px;
+}

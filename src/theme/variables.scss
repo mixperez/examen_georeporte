@@ -1,2 +1,91 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+// =====================================================================
+//  IDENTIDAD VISUAL DE GEOREPORTE · "Mapa Cívico"
+//  La ciudad vista como un mapa vivo: confiable, fresca y optimista.
+//
+//  Regla de uso del color: 70 % neutros, 20 % petróleo, 10 % acentos.
+//  - Petróleo (marca)  -> confianza, sin verse institucional.
+//  - Turquesa          -> lo "activo" y lo resuelto: entorno cuidado.
+//  - Ámbar             -> solo pines y el botón de crear: optimismo.
+//  El color de los estados SIEMPRE va acompañado de texto e ícono.
+// =====================================================================
+
+:root {
+  // ---- Marca: azul petróleo ----
+  --ion-color-primary: #134e5e;
+  --ion-color-primary-rgb: 19, 78, 94;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #114553;
+  --ion-color-primary-tint: #2b606e;
+
+  // ---- Turquesa: elementos activos ----
+  --ion-color-secondary: #0e9384;
+  --ion-color-secondary-rgb: 14, 147, 132;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #0c8174;
+  --ion-color-secondary-tint: #269e90;
+
+  // ---- Estado: Pendiente (ámbar oscuro, legible) ----
+  --ion-color-warning: #d9930f;
+  --ion-color-warning-rgb: 217, 147, 15;
+  --ion-color-warning-contrast: #1b2733;
+  --ion-color-warning-contrast-rgb: 27, 39, 51;
+  --ion-color-warning-shade: #bf810d;
+  --ion-color-warning-tint: #dd9e27;
+
+  // ---- Estado: En revisión (azul) ----
+  --ion-color-tertiary: #2b6cb0;
+  --ion-color-tertiary-rgb: 43, 108, 176;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #265f9b;
+  --ion-color-tertiary-tint: #407bb8;
+
+  // ---- Estado: Resuelto (turquesa) ----
+  --ion-color-success: #0e9384;
+  --ion-color-success-rgb: 14, 147, 132;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #0c8174;
+  --ion-color-success-tint: #269e90;
+
+  // ---- Errores, sin conexión, eliminar ----
+  --ion-color-danger: #c8463b;
+  --ion-color-danger-rgb: 200, 70, 59;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #b03e34;
+  --ion-color-danger-tint: #ce594f;
+
+  // ---- Neutros ----
+  --ion-color-medium: #5b6b78;
+  --ion-color-medium-rgb: 91, 107, 120;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #505e6a;
+  --ion-color-medium-tint: #6b7a86;
+
+  --ion-color-light: #e9eef1;
+  --ion-color-light-rgb: 233, 238, 241;
+  --ion-color-light-contrast: #1b2733;
+  --ion-color-light-contrast-rgb: 27, 39, 51;
+  --ion-color-light-shade: #cdd1d4;
+  --ion-color-light-tint: #ebf0f2;
+
+  // ---- Base ----
+  --ion-background-color: #f2f5f7;   // "niebla": neutro frío, descansa la vista
+  --ion-text-color: #1b2733;         // "grafito": más contraste que un gris
+  --ion-font-family: 'Inter', -apple-system, 'Roboto', system-ui, sans-serif;
+
+  // ---- Variables propias (se reutilizan en todas las pantallas = ritmo) ----
+  --gr-amber: #f2b451;               // pines y botón de crear
+  --gr-amber-dark: #7a4e00;          // texto sobre fondos ámbar claros
+  --gr-font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --gr-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --gr-radius: 18px;
+  --gr-radius-sm: 12px;
+  --gr-shadow: 0 4px 16px rgba(19, 78, 94, 0.08);
+  --gr-surface: #ffffff;
+  --gr-border: #e1e7eb;
+}

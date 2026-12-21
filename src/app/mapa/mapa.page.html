@@ -1,0 +1,98 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="brand-toolbar">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Mapa del barrio</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [scrollY]="false">
+  <div class="map-wrap">
+    <!-- Aquí Leaflet dibuja el mapa -->
+    <div #map class="map gr-map" role="application" aria-label="Mapa con los reportes del barrio"></div>
+
+    <!-- Filtros compartidos con la lista -->
+    <div class="map-filters" role="tablist" aria-label="Filtrar por estado">
+      @for (f of filterOptions; track f.value) {
+        <button role="tab" [class]="'mf ' + f.value"
+          [class.active]="statusFilter() === f.value"
+          [attr.aria-selected]="statusFilter() === f.value"
+          [attr.aria-label]="f.label + ', ' + counts()[f.value]"
+          (click)="setFilter(f.value)">
+          @if (f.value === 'todos') {
+            Todos {{ counts().todos }}
+          } @else {
+            <span class="dot"></span>{{ counts()[f.value] }}
+          }
+        </button>
+      }
+    </div>
+
+    <!-- Aviso sin conexión -->
+    @if (!network.online()) {
+      <div class="offline">
+        <ion-icon name="cloud-offline-outline"></ion-icon>
+        Sin conexión: el mapa puede verse incompleto.
+      </div>
+    }
+
+    <!-- Controles del mapa: mi ubicación + zoom -->
+    <div class="map-controls">
+      <button class="ctrl" (click)="locateMe()" aria-label="Centrar en mi ubicación">
+        <ion-icon name="locate-outline"></ion-icon>
+      </button>
+      <div class="zoom">
+        <button class="ctrl" (click)="zoomIn()" aria-label="Acercar">
+          <ion-icon name="add"></ion-icon>
+        </button>
+        <button class="ctrl" (click)="zoomOut()" aria-label="Alejar">
+          <ion-icon name="remove"></ion-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hoja inferior con el reporte elegido -->
+    @if (selected(); as r) {
+      <div class="sheet" role="dialog" [attr.aria-label]="'Reporte: ' + r.title">
+        <button class="close" (click)="closeSheet()" aria-label="Cerrar">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+        <div class="sheet-main">
+          <div class="thumb cat-tile" [class]="'thumb cat-tile ' + r.status">
+            @if (hasPhoto(r)) {
+              <img [src]="r.photo" alt="Foto del reporte" />
+            } @else {
+              <ion-icon [name]="categoryIcons[r.category] || 'document-text-outline'"></ion-icon>
+            }
+          </div>
+          <div class="info">
+            <h3>{{ r.title }}</h3>
+            <p class="meta">
+              {{ r.address || 'Sin dirección' }}
+              @if (distanceTo(r)) { · {{ distanceTo(r) }} }
+              · {{ timeAgo(r.createdAt) }}
+            </p>
+            <div class="pills">
+              <span class="pill" [class]="'pill ' + (statusLabels[r.status] ? r.status : 'neutral')">{{ statusLabels[r.status] || r.status }}</span>
+              @if (r.priority === 'alta') { <span class="pill alta">Prioridad alta</span> }
+            </div>
+          </div>
+        </div>
+        <div class="sheet-actions" [class.single]="!roles.isInspector()">
+          <ion-button [fill]="roles.isInspector() ? 'outline' : 'solid'" [routerLink]="['/reporte', r.id]">Ver detalle</ion-button>
+          @if (roles.isInspector()) {
+            <ion-button (click)="changeStatus(r)">Cambiar estado</ion-button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Botón flotante: nuevo reporte (B.2) -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" [class.raised]="selected()">
+    <ion-fab-button routerLink="/nuevo" aria-label="Nuevo reporte">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

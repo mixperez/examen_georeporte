@@ -1,0 +1,217 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="brand-toolbar">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="brand">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5fd3c4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        GeoReporte
+      </span>
+    </ion-title>
+    <!-- Conectividad (se actualiza sola con @capacitor/network) -->
+    <ion-chip slot="end" class="net-chip" [class.offline]="!network.online()">
+      <span class="dot"></span>
+      <ion-label>{{ network.online() ? 'En línea' : 'Sin conexión' }}</ion-label>
+    </ion-chip>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="onRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- ===== Encabezado: el mapa como identidad ===== -->
+  <section class="hero">
+    <!-- Ilustración propia: calles, una ruta punteada y un pin -->
+    <svg class="hero-map" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g stroke="#2a6a7a" stroke-width="10" fill="none" stroke-linecap="round">
+        <path d="M-10 190 L130 130 L410 170"/><path d="M100 -10 L160 280"/><path d="M270 -10 L250 120 L320 280"/>
+      </g>
+      <g stroke="#1f5c6c" stroke-width="3" fill="none">
+        <path d="M-10 70 L410 40"/><path d="M-10 240 L410 220"/><path d="M40 -10 L20 280"/><path d="M360 -10 L380 280"/>
+      </g>
+      <path d="M160 150 C200 140 225 100 250 82" stroke="#0e9384" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+      <circle cx="160" cy="150" r="6" fill="#0e9384"/>
+      <path d="M330 34c-11 0-19 8-19 18 0 13 19 29 19 29s19-16 19-29c0-10-8-18-19-18z" fill="#f2b451"/>
+      <circle cx="330" cy="52" r="6" fill="#134e5e"/>
+    </svg>
+
+    <div class="hero-text">
+      <p class="hello">{{ hello }} · {{ roles.isInspector() ? 'Modo inspector' : 'Modo vecino' }}</p>
+      <h1>Cada punto en el mapa es un barrio que mejora.</h1>
+      <p class="status-line">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        @if (counts().resuelto > 0) {
+          {{ counts().resuelto }} {{ counts().resuelto === 1 ? 'problema ya resuelto' : 'problemas ya resueltos' }} gracias a tu barrio
+        } @else {
+          Tu reporte puede ser el primero en resolverse
+        }
+      </p>
+    </div>
+  </section>
+
+  <!-- Buscador flotante sobre el encabezado -->
+  <div class="search-wrap">
+    <ion-searchbar
+      class="search"
+      placeholder="Buscar por calle, comuna o título"
+      [value]="searchText()"
+      [debounce]="300"
+      (ionInput)="onSearch($event)">
+    </ion-searchbar>
+  </div>
+
+  <!-- Filtros en cuadrícula 2×2: resumen y filtro a la vez -->
+  <h2 class="section-title">Reportes del barrio</h2>
+  <div class="filters" role="tablist" aria-label="Filtrar por estado">
+    @for (f of filterOptions; track f.value) {
+      <button class="filter" role="tab"
+        [class]="'filter ' + f.value"
+        [class.active]="statusFilter() === f.value"
+        [attr.aria-selected]="statusFilter() === f.value"
+        (click)="setFilter(f.value)">
+        <span class="filter-label">
+          @if (f.value !== 'todos') { <span class="dot"></span> }
+          {{ f.label }}
+        </span>
+        <b>{{ counts()[f.value] }}</b>
+      </button>
+    }
+  </div>
+
+  <!-- Aviso de caché -->
+  @if (fromCache() && !loading()) {
+    <div class="notice">
+      <ion-icon name="cloud-offline-outline"></ion-icon>
+      Sin conexión: estás viendo los últimos reportes guardados.
+    </div>
+  }
+
+  <!-- Reportes creados sin internet, en espera -->
+  @if (sync.pending().length > 0) {
+    <p class="subtle-title">Esperando conexión · {{ sync.pending().length }}</p>
+    @for (p of sync.pending(); track p.tempId) {
+      <div class="card pending">
+        <div class="card-main">
+          <div class="thumb cat-tile">
+            @if (p.photo) {
+              <img [src]="p.photo" alt="Foto del reporte" />
+            } @else {
+              <ion-icon [name]="categoryIcons[p.category]"></ion-icon>
+            }
+          </div>
+          <div class="info">
+            <h3>{{ p.title }}</h3>
+            <p class="meta">Se enviará al volver internet</p>
+            <div class="pills">
+              <span class="pill offline"><ion-icon name="cloud-offline-outline"></ion-icon> Sin conexión</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  }
+
+  @if (loading()) {
+    @for (s of skeletons; track s) {
+      <div class="card">
+        <div class="card-main">
+          <div class="thumb"><ion-skeleton-text [animated]="true"></ion-skeleton-text></div>
+          <div class="info">
+            <ion-skeleton-text [animated]="true" style="width: 70%; height: 16px"></ion-skeleton-text>
+            <ion-skeleton-text [animated]="true" style="width: 45%"></ion-skeleton-text>
+          </div>
+        </div>
+      </div>
+    }
+  } @else if (errorMessage()) {
+    <div class="empty-state">
+      <div class="empty-illustration error"><ion-icon name="cloud-offline-outline"></ion-icon></div>
+      <h2>No pudimos cargar los reportes</h2>
+      <p>{{ errorMessage() }}</p>
+      <ion-button (click)="retry()">Reintentar</ion-button>
+    </div>
+  } @else if (reports().length === 0 && sync.pending().length === 0) {
+    <!-- Estado vacío con la misma ilustración de mapa -->
+    <div class="empty-state">
+      <svg class="empty-map" viewBox="0 0 160 110" aria-hidden="true">
+        <rect width="160" height="110" rx="18" fill="#e1ecef"/>
+        <path d="M0 74 L60 50 L160 66" stroke="#ffffff" stroke-width="8" fill="none"/>
+        <path d="M54 0 L74 110" stroke="#ffffff" stroke-width="6" fill="none"/>
+        <path d="M80 30c-9 0-15 6-15 14 0 10 15 23 15 23s15-13 15-23c0-8-6-14-15-14z" fill="#f2b451"/>
+        <circle cx="80" cy="44" r="5" fill="#134e5e"/>
+      </svg>
+      <h2>Todavía no hay puntos en el mapa</h2>
+      <p>¿Viste algo que se pueda mejorar en tu barrio? Tu reporte es el primer paso.</p>
+      <ion-button routerLink="/nuevo">Crear el primer reporte</ion-button>
+    </div>
+  } @else if (filteredReports().length === 0 && reports().length > 0) {
+    <div class="empty-state">
+      <div class="empty-illustration"><ion-icon name="document-text-outline"></ion-icon></div>
+      <h2>Sin resultados</h2>
+      <p>Ningún reporte coincide con tu búsqueda o filtro.</p>
+      <ion-button fill="outline" (click)="clearFilters()">Limpiar filtros</ion-button>
+    </div>
+  } @else {
+    <ion-list lines="none" class="report-list">
+      @for (r of filteredReports(); track r.id) {
+        <ion-item-sliding #sliding>
+          <ion-item class="report-item">
+            <article class="card">
+              <!-- Zona principal: abre el detalle -->
+              <a class="card-main" [routerLink]="['/reporte', r.id]">
+                <div class="thumb cat-tile" [class]="'thumb cat-tile ' + r.status">
+                  @if (hasPhoto(r)) {
+                    <img [src]="r.photo" alt="Foto del reporte" />
+                  } @else {
+                    <ion-icon [name]="categoryIcons[r.category] || 'document-text-outline'"></ion-icon>
+                  }
+                </div>
+                <div class="info">
+                  <h3>{{ r.title }}</h3>
+                  <p class="meta">{{ r.address || 'Sin dirección' }} · {{ timeAgo(r.createdAt) }}</p>
+                  <div class="pills">
+                    <span class="pill" [class]="'pill ' + (statusLabels[r.status] ? r.status : 'neutral')">
+                      {{ statusLabels[r.status] || r.status }}
+                    </span>
+                    @if (r.priority === 'alta') {
+                      <span class="pill alta">Prioridad alta</span>
+                    }
+                  </div>
+                </div>
+              </a>
+
+              <!-- Acción visible (solo inspector): no depende de un gesto -->
+              @if (roles.isInspector()) {
+                <div class="card-actions">
+                  <button class="change" (click)="changeStatus(r)">
+                    Cambiar estado <ion-icon name="arrow-forward"></ion-icon>
+                  </button>
+                </div>
+              }
+            </article>
+          </ion-item>
+
+          <!-- Atajo para inspectores: deslizar avanza el estado -->
+          @if (roles.isInspector() && nextStatus(r.status); as next) {
+            <ion-item-options side="end">
+              <ion-item-option [color]="statusColors[next]" (click)="advance(r, sliding)">
+                <ion-icon slot="top" [name]="statusIcons[next]"></ion-icon>
+                {{ statusLabels[next] }}
+              </ion-item-option>
+            </ion-item-options>
+          }
+        </ion-item-sliding>
+      }
+    </ion-list>
+  }
+
+  <!-- Botón flotante: acceso rápido a nuevo reporte (B.2) -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/nuevo" aria-label="Nuevo reporte">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

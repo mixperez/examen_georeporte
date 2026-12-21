@@ -1,0 +1,138 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="brand-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/reportes" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nuevo reporte</ion-title>
+  </ion-toolbar>
+  <!-- Progreso del formulario -->
+  <ion-progress-bar class="form-progress" [value]="progress()"></ion-progress-bar>
+</ion-header>
+
+<ion-content>
+  <section class="intro">
+    <h1>Cuéntanos qué pasa</h1>
+    <p>Con una foto y tu ubicación, el equipo municipal lo encuentra más rápido.</p>
+  </section>
+
+  <form [formGroup]="form" (ngSubmit)="save()" class="form">
+    <!-- ===== 1. Categoría: botones grandes con ícono (rápido con una mano) ===== -->
+    <section class="card">
+      <h2><span class="num">1</span> ¿Qué tipo de problema es?</h2>
+      <div class="categories">
+        @for (c of categories; track c[0]) {
+          <button type="button" class="cat"
+            [class.selected]="form.controls.category.value === c[0]"
+            (click)="selectCategory(c[0])">
+            <span class="cat-icon"><ion-icon [name]="categoryIcons[c[0]]"></ion-icon></span>
+            <span class="cat-label">{{ c[1] }}</span>
+          </button>
+        }
+      </div>
+      @if (errorOf('category')) {
+        <ion-note color="danger" class="field-error">Elige una categoría.</ion-note>
+      }
+    </section>
+
+    <!-- ===== 2. Detalles ===== -->
+    <section class="card">
+      <h2><span class="num">2</span> Descríbelo</h2>
+      <div class="field">
+        <ion-input
+          formControlName="title"
+          label="Título"
+          labelPlacement="stacked"
+          fill="outline"
+          placeholder="Ej: Bache frente al paradero"
+          [counter]="true"
+          maxlength="60"
+          [errorText]="errorOf('title')">
+        </ion-input>
+      </div>
+      <div class="field">
+        <ion-textarea
+          formControlName="description"
+          label="Descripción"
+          labelPlacement="stacked"
+          fill="outline"
+          placeholder="¿Qué viste? ¿Hay alguna referencia para encontrarlo?"
+          [autoGrow]="true"
+          rows="3"
+          [errorText]="errorOf('description')">
+        </ion-textarea>
+      </div>
+
+      <p class="label">¿Qué tan urgente es?</p>
+      <div class="priorities">
+        @for (p of priorities; track p[0]) {
+          <button type="button" class="prio" [class]="'prio ' + p[0]"
+            [class.selected]="form.controls.priority.value === p[0]"
+            (click)="selectPriority(p[0])">
+            @if (p[0] === 'alta') { <ion-icon name="flame"></ion-icon> }
+            {{ p[1] }}
+          </button>
+        }
+      </div>
+    </section>
+
+    <!-- ===== 3. Evidencia: foto + ubicación ===== -->
+    <section class="card">
+      <h2><span class="num">3</span> Evidencia</h2>
+
+      @if (photo()) {
+        <div class="preview-wrap">
+          <img class="preview" [src]="photo()" alt="Vista previa de la foto" />
+          <div class="preview-actions">
+            <ion-button size="small" (click)="takePhoto()">
+              <ion-icon slot="start" name="camera-outline"></ion-icon> Cambiar
+            </ion-button>
+            <ion-button size="small" color="danger" (click)="removePhoto()">
+              <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+      } @else {
+        <button type="button" class="photo-drop" (click)="takePhoto()">
+          <ion-icon name="camera-outline"></ion-icon>
+          <strong>Tomar o elegir foto</strong>
+          <span>Opcional, pero ayuda mucho</span>
+        </button>
+      }
+
+      <div class="location" [class.ok]="location()" [class.error]="locationError() && !locating()">
+        <span class="loc-icon">
+          @if (locating()) {
+            <ion-spinner name="dots"></ion-spinner>
+          } @else {
+            <ion-icon name="location-outline"></ion-icon>
+          }
+        </span>
+        <div class="loc-text">
+          @if (locating()) {
+            <strong>Buscando tu ubicación…</strong>
+          } @else if (location(); as loc) {
+            <strong>{{ address() || 'Ubicación obtenida' }}</strong>
+            <small>{{ loc.lat.toFixed(5) }}, {{ loc.lng.toFixed(5) }} · ± {{ loc.accuracy }} m</small>
+          } @else if (locationError()) {
+            <strong>Sin ubicación</strong>
+            <small>{{ locationError() }}</small>
+          } @else {
+            <strong>Ubicación</strong>
+          }
+        </div>
+        <ion-button fill="clear" size="small" (click)="getLocation(true)" [disabled]="locating()" aria-label="Actualizar ubicación">
+          <ion-icon slot="icon-only" name="locate-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </section>
+
+    <ion-button type="submit" expand="block" class="save-btn" [disabled]="saving()">
+      @if (saving()) {
+        <ion-spinner name="crescent"></ion-spinner>
+        <span>&nbsp;Enviando...</span>
+      } @else {
+        <span>Enviar reporte</span>
+      }
+    </ion-button>
+  </form>
+</ion-content>

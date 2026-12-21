@@ -1,9 +1,9 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'georeporte',
-  webDir: 'www'
+  appId: 'cl.ipss.georeporte',
+  appName: 'GeoReporte',
+  webDir: 'www',
 };
 
 export default config;

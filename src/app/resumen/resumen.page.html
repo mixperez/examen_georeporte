@@ -1,0 +1,101 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="brand-toolbar">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Resumen</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-refresher slot="fixed" (ionRefresh)="onRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  @if (loading()) {
+    <div class="center"><ion-spinner name="crescent"></ion-spinner></div>
+  } @else {
+    @if (fromCache()) {
+      <p class="cache-note">
+        <ion-icon name="cloud-offline-outline"></ion-icon>
+        Sin conexión: datos de la última actualización.
+      </p>
+    }
+
+    <section class="intro">
+      <h1>Así va tu barrio</h1>
+      <p>
+        @if (total() > 0) {
+          {{ resolvedPercent() }}% de los reportes ya están resueltos.
+        } @else {
+          Todavía no hay reportes para mostrar.
+        }
+      </p>
+    </section>
+
+    <!-- Totales destacados -->
+    <ion-grid class="ion-no-padding">
+      <ion-row>
+        <ion-col size="4">
+          <div class="stat">
+            <ion-icon name="documents-outline" color="primary"></ion-icon>
+            <strong>{{ total() }}</strong>
+            <span>Total</span>
+          </div>
+        </ion-col>
+        <ion-col size="4">
+          <div class="stat">
+            <ion-icon name="alert-circle-outline" color="danger"></ion-icon>
+            <strong>{{ highPriority() }}</strong>
+            <span>Prioridad alta</span>
+          </div>
+        </ion-col>
+        <ion-col size="4">
+          <div class="stat">
+            <ion-icon name="cloud-upload-outline" color="warning"></ion-icon>
+            <strong>{{ sync.pending().length }}</strong>
+            <span>Sin enviar</span>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <!-- Por estado (tocables: llevan a la lista filtrada) -->
+    <h2 class="section-title">Por estado</h2>
+    <ion-grid class="ion-no-padding">
+      <ion-row>
+        @for (s of byStatus(); track s.status) {
+          <ion-col size="4">
+            <button class="status-card" [class]="'status-card ' + s.color" (click)="goToStatus(s.status)">
+              <strong>{{ s.count }}</strong>
+              <span>{{ s.label }}</span>
+            </button>
+          </ion-col>
+        }
+      </ion-row>
+    </ion-grid>
+
+    <!-- Por categoría, con barras de proporción -->
+    <ion-card class="category-card">
+      <ion-card-header>
+        <ion-card-title>Por categoría</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        @for (c of byCategory(); track c.category) {
+          <div class="category-row">
+            <div class="category-label">
+              <span class="cat-name">
+                <span class="cat-icon">
+                  <ion-icon [name]="c.icon"></ion-icon>
+                </span>
+                {{ c.label }}
+              </span>
+              <strong>{{ c.count }}</strong>
+            </div>
+            <ion-progress-bar [value]="c.ratio"></ion-progress-bar>
+          </div>
+        }
+      </ion-card-content>
+    </ion-card>
+  }
+</ion-content>
